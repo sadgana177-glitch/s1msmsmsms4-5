@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهندسة الرياضيات</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Reem+Kufi:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#eaf4ff;--mut:#9fc2e6;--acc:#ffc857;--cy:#5ad1ff;--card:rgba(7,28,54,.88);--ok:#5be0a0;--bad:#ff8a8a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);font:400 17px/1.8 Cairo,Tahoma,sans-serif;background-color:#0a2540;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='360'%3E%3Cg fill='rgb(90,209,255)' fill-opacity='.11' font-size='38' font-family='serif'%3E%3Ctext x='30' y='60'%3Eπ%3C/text%3E%3Ctext x='200' y='110'%3E√%3C/text%3E%3Ctext x='90' y='240'%3EΔ%3C/text%3E%3Ctext x='270' y='310'%3E∠%3C/text%3E%3Ctext x='290' y='190'%3E∑%3C/text%3E%3Ctext x='160' y='340'%3E∥%3C/text%3E%3C/g%3E%3C/svg%3E"),linear-gradient(rgba(90,209,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(90,209,255,.15) 1px,transparent 1px);background-size:360px 360px,30px 30px,30px 30px;background-attachment:fixed}
+.wrap{max-width:960px;margin:auto;padding:14px}
+h1,h2,h3{font-family:'Reem Kufi',Cairo,sans-serif;margin:.2em 0}
+h1{font-size:clamp(2rem,6vw,3rem);color:var(--acc);letter-spacing:0}
+header{text-align:center;padding:18px 0 4px;border-bottom:2px dashed rgba(90,209,255,.4)}
+header .lv{display:inline-block;background:var(--cy);color:#0a2540;font-weight:700;border-radius:8px;padding:2px 16px}
+.card{background:var(--card);border:1px solid rgba(90,209,255,.35);border-radius:12px;padding:16px 18px;margin:14px 0}
+.b{font:inherit;font-weight:700;background:var(--acc);color:#0a2540;border:0;border-radius:10px;padding:7px 18px;cursor:pointer}
+.b.g{background:transparent;color:var(--cy);border:1px solid var(--cy)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input[type=text],input[type=password]{font:inherit;background:#06182e;color:var(--ink);border:1px solid var(--cy);border-radius:8px;padding:6px 12px;min-width:0}
+.in{width:80px;text-align:center;direction:ltr}
+.ics{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:16px}
+a.ic{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.2);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.5}
+.ic i{font-style:normal;font-size:23px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tabs .b{flex:1;font-size:1.1rem;background:transparent;color:var(--ink);border:1px solid var(--cy)}
+.tabs .b[aria-selected=true]{background:var(--acc);color:#0a2540;border-color:var(--acc)}
+.rw{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+svg.pl{width:100%;max-width:460px;display:block;margin:auto;background:rgba(5,20,40,.7);border-radius:10px}
+.stp p{margin:.3em 0;padding:4px 10px;border-inline-start:3px solid var(--acc)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid rgba(90,209,255,.4);padding:4px 8px;text-align:center}
+.er{color:var(--bad);min-height:1.6em}.ok{color:var(--ok)}.mu{color:var(--mut);font-size:.9rem}
+input[type=range]{width:180px;vertical-align:middle}
+.tc{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;text-decoration:underline}
+</style></head><body>
+<script id="cfg" type="application/json">{"pw":"math123","wa":"96569943365"}</script>
+<div class="wrap">
+<header><h1>مهندسة الرياضيات</h1><span class="lv">الصف الثامن ٤-٥</span><p style="margin:.4em 0 8px">الإزاحة في المستوى الإحداثي</p></header>
+
+<section id="gate" class="card">
+<h2>أدخل كلمة السر للدخول</h2>
+<div class="rw"><input type="password" id="pw" aria-label="كلمة السر" placeholder="كلمة السر"><button class="b" id="go">دخول</button></div>
+<div class="er" id="ge" role="alert"></div>
+<div class="ics">
+<a class="ic" href="https://wa.me/96569943365" target="_blank" rel="noopener"><i style="background:#25d366">💬</i><span>للاستفسارات اضغط هنا <bdi dir="ltr">+96569943365</bdi></span></a>
+<a class="ic" href="https://t.me/+pjyOcLAg1NY3ZTRk" target="_blank" rel="noopener"><i style="background:#2aabee">✈️</i><span>الانضمام إلى التليجرام لمزيد من الملفات</span></a>
+<a class="ic" href="https://www.instagram.com/seddd.ra?avpt=MWhodWRzcWlseTE5cQ%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener"><i style="background:#e1306c">📷</i><span>للمزيد من الاختبارات انضم إلى انستجرام</span></a>
+<a class="ic" href="https://chat.whatsapp.com/EvF5xxo70IkLfv2zuS9FWO" target="_blank" rel="noopener"><i style="background:#128c7e">👥</i><span>الانضمام إلى مجتمع الواتساب</span></a>
+<a class="ic" href="https://wa.me/201023083227" target="_blank" rel="noopener"><i style="background:#7c5cff">📞</i><span>اضغط هنا للتواصل</span></a>
+</div>
+<p><button class="tc" id="tg">لوحة المعلم</button></p>
+</section>
+
+<section id="app" hidden>
+<div class="tabs" role="tablist"><button class="b" role="tab" id="t1" aria-selected="true">شرح تفاعلي</button><button class="b" role="tab" id="t2" aria-selected="false">الاختبار</button></div>
+<div id="learn"></div>
+<div id="quiz" hidden><div class="card" id="qz"></div></div>
+<p><button class="tc" id="ta">لوحة المعلم</button></p>
+</section>
+
+<section id="tp" class="card" hidden>
+<h3>لوحة المعلم</h3>
+<p class="mu">كلمة السر الحالية تُستخدم للشرح التفاعلي والاختبار معاً. بعد الحفظ يُطلب من الطلاب إدخال الكلمة الجديدة.</p>
+<div class="rw"><input type="text" id="np" placeholder="كلمة السر الجديدة"><button class="b" id="sv">حفظ</button><button class="b g" id="cl">إغلاق</button></div>
+<div id="tm" class="er" role="alert"></div>
+</section>
+</div>
+<script>
+const SRC='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+const CFG=JSON.parse(document.getElementById('cfg').textContent);
+const $=s=>document.querySelector(s),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),nz=(a,b)=>{let v;do v=R(a,b);while(!v);return v};
+const A=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),sg=n=>n<0?'-':'+',ab=Math.abs;
+const P=(x,y)=>`<bdi dir="ltr">(${A(x)} ، ${A(y)})</bdi>`;
+const U=n=>n==1?'وحدة واحدة':n==2?'وحدتين':A(n)+(n<11?' وحدات':' وحدة');
+const RL=(a,b)=>`(س ، ص) ⟵ (س ${sg(a)} ${A(ab(a))} ، ص ${sg(b)} ${A(ab(b))})`;
+const E=(v,d)=>`${A(v)} ${sg(d)} ${A(ab(d))}`;
+const mv=(a,b)=>`إزاحة ${U(ab(a))} إلى ${a>0?'اليمين':'اليسار'} ثم ${U(ab(b))} إلى ${b>0?'الأعلى':'الأسفل'}`;
+const L=['أ','ب','جـ'],O='#ffc857',I='#5ad1ff';
+
+function plot(h,sh){
+ let m=5;sh.forEach(s=>s.p.forEach(q=>m=Math.max(m,ab(q[0])+1,ab(q[1])+1)));
+ const c=600/(2*m),X=x=>(x+m)*c,Y=y=>(m-y)*c;
+ let s='<svg class="pl" viewBox="-24 -24 648 648" role="img" aria-label="المستوى الإحداثي">';
+ for(let i=-m;i<=m;i++){s+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="600" stroke="rgba(90,209,255,.22)"/><line x1="0" y1="${Y(i)}" x2="600" y2="${Y(i)}" stroke="rgba(90,209,255,.22)"/>`;
+  if(i&&(m<9||i%2==0))s+=`<text x="${X(i)}" y="${Y(0)+16}" fill="#9fc2e6" font-size="13" text-anchor="middle">${A(i)}</text><text x="${X(0)-5}" y="${Y(i)+4}" fill="#9fc2e6" font-size="13" text-anchor="end">${A(i)}</text>`}
+ s+=`<line x1="0" y1="${Y(0)}" x2="600" y2="${Y(0)}" stroke="#eaf4ff" stroke-width="2"/><line x1="${X(0)}" y1="0" x2="${X(0)}" y2="600" stroke="#eaf4ff" stroke-width="2"/><text x="612" y="${Y(0)+4}" fill="#eaf4ff" font-size="16">س</text><text x="${X(0)+8}" y="-6" fill="#eaf4ff" font-size="16">ص</text>`;
+ if(sh.length==2)sh[0].p.forEach((q,i)=>s+=`<line x1="${X(q[0])}" y1="${Y(q[1])}" x2="${X(sh[1].p[i][0])}" y2="${Y(sh[1].p[i][1])}" stroke="#fff" stroke-dasharray="5 5" stroke-opacity=".5"/>`);
+ sh.forEach(o=>{if(o.p.length>2&&!o.g)s+=`<polygon points="${o.p.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${o.c}" fill-opacity=".2" stroke="${o.c}" stroke-width="2.5"/>`;
+  o.p.forEach((q,i)=>s+=`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="5" fill="${o.c}"/><text x="${X(q[0])+8}" y="${Y(q[1])-8}" fill="${o.c}" font-size="17" font-weight="700">${o.l[i]}</text>`)});
+ h.innerHTML=s+'</svg>'}
+
+const tri=()=>[[R(-3,0),R(-3,0)],[R(1,4),R(-3,0)],[R(-1,2),R(1,4)]];
+const sh2=(p,a,b,g)=>[{p,c:O,l:p.map((_,i)=>L[i]||'ن'+A(i+1)),g},{p:p.map(q=>[q[0]+a,q[1]+b]),c:I,l:p.map((_,i)=>(L[i]||'ن'+A(i+1))+'′'),g}];
+const PR={
+ p1(){const x=R(-5,5),y=R(-5,5),a=nz(-6,6),b=nz(-6,6);return{t:'مسألة: صورة نقطة',q:`أوجد صورة النقطة أ ${P(x,y)} تحت تأثير ${mv(a,b)}.`,
+  st:[`القاعدة: ${RL(a,b)}`,`نعوّض: أ ${P(x,y)} ⟵ أ′ <bdi dir="ltr">(${E(x,a)} ، ${E(y,b)})</bdi>`,`الصورة: أ′ = ${P(x+a,y+b)}`],sh:sh2([[x,y]],a,b)}},
+ p2(){const p=tri(),a=nz(-5,5),b=nz(-4,4);return{t:'مسألة: إزاحة مثلث',q:`مثلث أ ب جـ رؤوسه أ ${P(...p[0])} ، ب ${P(...p[1])} ، جـ ${P(...p[2])}. ارسم صورته تحت تأثير ${mv(a,b)}.`,
+  st:[`القاعدة: ${RL(a,b)}`,...p.map((q,i)=>`${L[i]} ${P(...q)} ⟵ ${L[i]}′ ${P(q[0]+a,q[1]+b)}`),'نصل النقاط الثلاث فنحصل على المثلث الجديد. الأطوال والزوايا لم تتغير.'],sh:sh2(p,a,b)}},
+ p3(){const x=R(-5,5),y=R(-5,5),a=nz(-8,8),b=nz(-8,8);return{t:'مسألة: إيجاد قاعدة الإزاحة',q:`م′ ${P(x+a,y+b)} هي صورة النقطة م ${P(x,y)} تحت تأثير إزاحة. أوجد القاعدة ثم تحقق منها.`,
+  st:['القاعدة العامة: (س ، ص) ⟵ (س + أ ، ص + ب)',`السيني: ${A(x)} + أ = ${A(x+a)} ⟹ أ = ${A(a)} (${a>0?'إلى اليمين':'إلى اليسار'})`,`الصادي: ${A(y)} + ب = ${A(y+b)} ⟹ ب = ${A(b)} (${b>0?'إلى الأعلى':'إلى الأسفل'})`,`القاعدة: ${RL(a,b)}`,`التحقق: ${P(x,y)} ⟵ <bdi dir="ltr">(${E(x,a)} ، ${E(y,b)})</bdi> = ${P(x+a,y+b)} ✓`],sh:sh2([[x,y]],a,b).map((o,i)=>({...o,l:[i?'م′':'م']}))}},
+ p4(){const a=nz(-4,4),b=nz(-4,4),p=[0,1,2,3].map(()=>[R(-4,4),R(-4,4)]);return{t:'مسألة: أكمل الجدول',q:`القاعدة: ${RL(a,b)}. أوجد صورة كل نقطة.`,
+  st:p.map((q,i)=>`ن${A(i+1)} ${P(...q)} ⟵ <bdi dir="ltr">(${E(q[0],a)} ، ${E(q[1],b)})</bdi> = ${P(q[0]+a,q[1]+b)}`),sh:sh2(p,a,b,1)}}};
+
+function card(h,k){let d,n;
+ const go=()=>{d=PR[k]();n=0;dr()};
+ const dr=()=>{const fin=n>=d.st.length;
+  h.innerHTML=`<h3>${d.t}</h3><div class="cols"><div><p>${d.q}</p><div class="stp">${d.st.slice(0,n).map(s=>`<p>${s}</p>`).join('')}</div><div class="rw">${fin?'':'<button class="b nx">الخطوة التالية</button>'}<button class="b g nw">أرقام جديدة</button></div></div><div class="pp"></div></div>`;
+  plot(h.querySelector('.pp'),fin?d.sh:d.sh.slice(0,1));
+  const nx=h.querySelector('.nx');if(nx)nx.onclick=()=>{n++;dr()};h.querySelector('.nw').onclick=go};
+ go()}
+
+function learn(){const h=$('#learn');
+ h.innerHTML=`<div class="card"><h2>ما هي الإزاحة؟</h2><p>الإزاحة تحويل هندسي ينقل كل نقطة في الشكل مسافة ثابتة على خط مستقيم وفي اتجاه محدد، ولا تغيّر من الشكل وقياساته.</p>
+ <table><tr><th>الإزاحة</th><th>صورة (س ، ص)</th></tr><tr><td>جهة اليمين بمقدار أ</td><td>(س + أ ، ص)</td></tr><tr><td>جهة اليسار بمقدار أ</td><td>(س - أ ، ص)</td></tr><tr><td>إلى أعلى بمقدار ب</td><td>(س ، ص + ب)</td></tr><tr><td>إلى أسفل بمقدار ب</td><td>(س ، ص - ب)</td></tr></table></div>
+ <div class="card"><h3>جرّب بنفسك</h3><div class="cols"><div><p>غيّر الإزاحة وشاهد المثلث وهو يتحرك:</p>
+ <p>أفقياً (يمين +) <input type="range" id="sa" min="-6" max="6" value="3"> <b id="va"></b></p><p>رأسياً (أعلى +) <input type="range" id="sb" min="-6" max="6" value="-2"> <b id="vb"></b></p><p id="ru"></p><p id="im"></p></div><div id="ep"></div></div></div>
+ <div id="c1" class="card"></div><div id="c2" class="card"></div><div id="c3" class="card"></div><div id="c4" class="card"></div>
+ <div class="card"><h3>الإزاحة تحافظ على</h3><p>البينية، والاستقامة، وقياسات الأطوال، وقياس الزوايا، والتوازي. لذلك تبقى أبعاد الصورة كما هي.</p></div>`;
+ const T=[[-3,-2],[1,-1],[-1,2]],up=()=>{const a=+$('#sa').value,b=+$('#sb').value;$('#va').textContent=A(a);$('#vb').textContent=A(b);
+  $('#ru').innerHTML=a||b?RL(a||0,b||0).replace(/ [+-] ٠/g,' + ٠'):'لا توجد إزاحة';
+  $('#im').innerHTML=T.map((q,i)=>`${L[i]}′ ${P(q[0]+a,q[1]+b)}`).join(' ، ');plot($('#ep'),sh2(T,a,b))};
+ $('#sa').oninput=$('#sb').oninput=up;up();
+ ['p1','p2','p3','p4'].forEach((k,i)=>card($('#c'+(i+1)),k))}
+
+/* quiz */
+const N=v=>{v=v.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[−–—]/g,'-');return v===''?NaN:Number(v)};
+const MC=()=>{const n=R(2,7);return[
+ ['هل تغيّر الإزاحة أبعاد الشكل؟',['نعم، تكبّره','لا، تحافظ على الأطوال والزوايا','نعم، تصغّره'],1],
+ [`الإزاحة ${U(n)} إلى اليسار تكتب:`,[`(س + ${A(n)} ، ص)`,`(س - ${A(n)} ، ص)`,`(س ، ص - ${A(n)})`],1],
+ [`الإزاحة ${U(n)} إلى الأعلى تكتب:`,[`(س ، ص + ${A(n)})`,`(س + ${A(n)} ، ص)`,`(س ، ص - ${A(n)})`],0],
+ ['ضلعان متوازيان في شكل، بعد إزاحة الشكل فإن صورتيهما:',['متوازيتان','متقاطعتان','مختلفتا الطول'],0]][R(0,3)]};
+function mk(){const q=[],n2=(h,a,lab)=>q.push({h,a,lab});
+ for(let i=0;i<2;i++){let x=R(-5,5),y=R(-5,5),a=nz(-6,6),b=nz(-6,6);n2(`أوجد صورة النقطة ${P(x,y)} تحت تأثير ${mv(a,b)}.`,[x+a,y+b],['س′','ص′'])}
+ for(let i=0;i<2;i++){let x=R(-5,5),y=R(-5,5),a=nz(-6,6),b=nz(-6,6);n2(`القاعدة: ${RL(a,b)}. أوجد صورة النقطة ${P(x,y)}.`,[x+a,y+b],['س′','ص′'])}
+ for(let i=0;i<2;i++){let x=R(-5,5),y=R(-5,5),a=nz(-8,8),b=nz(-8,8);n2(`م′ ${P(x+a,y+b)} صورة م ${P(x,y)} تحت إزاحة. اكتب قيمة أ و ب في القاعدة (س + أ ، ص + ب).`,[a,b],['أ','ب'])}
+ {let p=tri(),a=nz(-5,5),b=nz(-4,4),i=R(0,2);n2(`مثلث أ ب جـ رؤوسه أ ${P(...p[0])} ، ب ${P(...p[1])} ، جـ ${P(...p[2])}. أوجد صورة الرأس ${L[i]} تحت تأثير ${mv(a,b)}.`,[p[i][0]+a,p[i][1]+b],['س′','ص′'])}
+ {let x=R(-5,5),y=R(-5,5),a=nz(-6,6),b=nz(-6,6);n2(`صورة نقطة تحت القاعدة ${RL(a,b)} هي ${P(x+a,y+b)}. أوجد النقطة الأصلية.`,[x,y],['س','ص'])}
+ for(let i=0;i<2;i++){const m=MC();q.push({h:m[0],o:m[1],a:m[2]})}
+ return q}
+const qz=()=>$('#qz');let QN='';
+function q0(msg){qz().innerHTML=`<h2>الاختبار</h2><p>اكتب اسمك قبل البدء (إجباري).</p><div class="rw"><input type="text" id="nm" value="${QN.replace(/"/g,'')}" placeholder="اسم الطالب" aria-label="اسم الطالب"><button class="b" id="nx">متابعة</button></div><div class="er" role="alert">${msg||''}</div>`;
+ $('#nx').onclick=()=>{QN=$('#nm').value.trim();QN?q1():q0('اكتب اسمك أولاً.')}}
+function q1(){const s=QN.replace(/[<>&"]/g,'');qz().innerHTML=`<h2>تأكيد الاسم</h2><p>هل اسمك <b>${s}</b>؟ سيظهر الاسم مع نتيجتك عند إرسالها للمعلم.</p><div class="rw"><button class="b" id="y">نعم، ابدأ الاختبار</button><button class="b g" id="e">تعديل الاسم</button></div>`;$('#y').onclick=()=>q2(mk());$('#e').onclick=()=>q0()}
+function q2(Q){qz().innerHTML=`<h2>الاختبار</h2><p class="mu">الطالب: ${QN.replace(/[<>&"]/g,'')}. اكتب الأعداد بالأرقام الهندية أو العربية، والسالب بعلامة (-).</p>`+Q.map((q,i)=>`<div class="card"><p><b>${A(i+1)}.</b> ${q.h}</p>`+(q.o?q.o.map((o,j)=>`<label style="display:block"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join(''):q.lab.map((l,j)=>`<label>${l} = <input type="text" class="in" id="q${i}_${j}" inputmode="text"></label> `).join(''))+'</div>').join('')+'<button class="b" id="sb2">تسليم الإجابات</button>';
+ $('#sb2').onclick=()=>{let s=0;const rs=Q.map((q,i)=>{let ok,ans;
+  if(q.o){const c=document.querySelector(`input[name=q${i}]:checked`);ok=c&&+c.value==q.a;ans=q.o[q.a]}
+  else{ok=q.a.every((v,j)=>N($(`#q${i}_${j}`).value)===v);ans=q.a.map((v,j)=>q.lab[j]+' = '+A(v)).join(' ، ')}
+  if(ok)s++;return`<p>${A(i+1)}. ${ok?'<span class="ok">✓ صحيحة</span>':`<span class="er">✗ خاطئة</span> الصحيح: <bdi dir="ltr">${ans}</bdi>`}</p>`});
+  const T=Q.length,msg=`الاسم: ${QN}\nالدرس: الصف الثامن ٤-٥ (الإزاحة)\nالنتيجة: ${A(s)} من ${A(T)}`;
+  qz().innerHTML=`<h2>نتيجتك: ${A(s)} من ${A(T)}</h2>${rs.join('')}<div class="rw"><a class="b" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(msg)}">إرسال النتيجة للمعلم عبر واتساب</a><button class="b g" id="rt">اختبار جديد بأرقام جديدة</button></div>`;$('#rt').onclick=()=>q1()}}
+
+/* gate, tabs, teacher */
+function ok(){$('#gate').hidden=true;$('#app').hidden=false;try{sessionStorage.setItem('mp',CFG.pw)}catch(e){}
+ if(!$('#learn').innerHTML){learn();q0()}}
+try{if(sessionStorage.getItem('mp')===CFG.pw)ok()}catch(e){}
+const tryPw=()=>$('#pw').value.trim()===CFG.pw?ok():$('#ge').textContent='كلمة السر غير صحيحة. اطلبها من المعلم.';
+$('#go').onclick=tryPw;$('#pw').onkeydown=e=>{if(e.key=='Enter')tryPw()};
+const tab=n=>{$('#learn').hidden=n!=1;$('#quiz').hidden=n!=2;$('#t1').setAttribute('aria-selected',n==1);$('#t2').setAttribute('aria-selected',n==2)};
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+$('#tg').onclick=$('#ta').onclick=()=>{$('#tp').hidden=false;$('#np').focus()};$('#cl').onclick=()=>$('#tp').hidden=true;
+$('#sv').onclick=async()=>{const v=$('#np').value.trim(),m=$('#tm');m.className='er';
+ if(v.length<3){m.textContent='كلمة السر لا تقل عن ٣ أحرف.';return}
+ try{const ar=window.claude&&await claude.use('artifact');if(!ar){m.textContent='التغيير متاح لصاحب الصفحة فقط، افتح الصفحة من حسابك.';return}
+  const cfg=JSON.stringify({...CFG,pw:v}).replace(/</g,'\\u003c');
+  m.className='ok';m.textContent='جارٍ الحفظ...';
+  await ar.publish(SRC.replace(/(<script id="cfg"[^>]*>)[\s\S]*?(<\/script>)/,(x,a,b)=>a+cfg+b))}
+ catch(e){m.className='er';m.textContent='تعذّر الحفظ: هذه الميزة لصاحب الصفحة فقط.'}};
+</script></body></html>
